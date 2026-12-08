@@ -1,0 +1,36 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Unused files: watermarked stock photos and the reference video (not ours to publish)
+public/images/l1.jpg
+public/images/l2.jpg
+public/images/l3.jpg
+public/images/l4.jpg
+public/images/l5.jpg
+public/images/l6.jpg
+public/images/l7.jpg
+public/images/l8.jpg
+public/images/l10.avif
+public/images/trexlns.mp4
