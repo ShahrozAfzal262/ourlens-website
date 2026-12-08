@@ -95,29 +95,29 @@
   top: 0;
   left: 50%;
   translate: -50% 0;
-  width: min(900px, 100%);
-  height: 82%;
+  /* close to the photo's own size so it stays sharp */
+  width: min(640px, 100%);
+  height: 80%;
 }
 
 .hero__visual img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 12%;
-  filter: sepia(0.18) saturate(0.95) contrast(1.02);
+  object-position: 50% 0%;
   -webkit-mask-image:
-    linear-gradient(to bottom, #000 55%, transparent 96%),
-    linear-gradient(to right, transparent 4%, #000 26%, #000 74%, transparent 96%);
+    linear-gradient(to bottom, #000 72%, transparent 99%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to bottom, #000 55%, transparent 96%),
-    linear-gradient(to right, transparent 4%, #000 26%, #000 74%, transparent 96%);
+    linear-gradient(to bottom, #000 72%, transparent 99%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
   mask-composite: intersect;
 }
 
-.hero .tag--1 { top: 40%; left: 8%; }
-.hero .tag--2 { top: 47%; right: 2%; animation-delay: -1.5s; }
-.hero .tag--3 { top: 60%; left: 17%; animation-delay: -3s; }
+.hero .tag--1 { top: 35%; left: -9%; }
+.hero .tag--2 { top: 39%; left: 75%; animation-delay: -1.5s; }
+.hero .tag--3 { top: 68%; left: 8%; animation-delay: -3s; }
 
 .hero__blob {
   position: absolute;
@@ -185,6 +185,7 @@
   width: 100%;
   aspect-ratio: 4 / 4.2;
   object-fit: cover;
+  object-position: 50% 0%;
   border-radius: var(--radius);
 }
 
@@ -210,14 +211,20 @@
   border-radius: var(--radius);
 }
 
+/* keep the tilted glasses from widening the page */
+.research {
+  overflow-x: clip;
+}
+
 .research__float {
   position: absolute;
   right: -90px;
   bottom: -70px;
   width: 70%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
   rotate: -24deg;
-  mix-blend-mode: multiply;
-  filter: brightness(1.06) contrast(1.15);
+  filter: url(#knockout);
   animation: float 6s ease-in-out infinite;
   pointer-events: none;
 }
@@ -305,19 +312,52 @@
   height: clamp(380px, 55vw, 720px);
 }
 
-.fit__visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 25%;
-  filter: sepia(0.45) saturate(0.8) brightness(1.02);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+.fit__visual .group {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%);
 }
 
 .fit .tag--a { top: 22%; left: 18%; }
 .fit .tag--b { top: 36%; left: 46%; animation-delay: -2s; }
 .fit .tag--c { top: 55%; right: 12%; animation-delay: -3.5s; }
+
+/* ---------- Group picture: several photos blended into one row ---------- */
+.group {
+  position: relative;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.group img {
+  flex: 0 0 auto;
+  width: clamp(200px, 24%, 380px);
+  height: 94%;
+  margin: 0 -2.2%;
+  object-fit: cover;
+  object-position: center 10%;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 14%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 14%);
+  mask-composite: intersect;
+}
+
+/* stagger heights so it reads like people standing together */
+.group img:nth-child(even) {
+  height: 84%;
+}
+
+.group img:nth-child(3) {
+  position: relative;
+  z-index: 1;
+}
 
 /* ---------- Process ---------- */
 .process {
@@ -485,15 +525,32 @@
   background: var(--card);
 }
 
+/* two people in one card, blended like one photo */
 .reel img {
-  width: 100%;
+  position: absolute;
+  bottom: 0;
+  width: 66%;
   height: 100%;
   object-fit: cover;
+  object-position: center 12%;
   transition: transform 0.6s;
 }
 
+.reel__back {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 70%, transparent 100%);
+}
+
+.reel__front {
+  right: 0;
+  height: 86%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 30%);
+}
+
 .reel:hover img {
-  transform: scale(1.05);
+  transform: scale(1.04);
 }
 
 .reel::after {
@@ -547,12 +604,9 @@
   text-align: center;
 }
 
-.quiz > img {
+.quiz > .group {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .quiz::after {
@@ -868,6 +922,10 @@
 
   .hero__visual {
     height: 460px;
+  }
+
+  .hero__visual img {
+    object-position: 30% 0%;
   }
 
   .hero br {
@@ -1384,13 +1442,14 @@ img[data-zoom] {
   flex-direction: column;
   width: min(420px, 100%);
   background: var(--bg);
-  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.2);
+  box-shadow: none;
   transform: translateX(100%);
-  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s;
 }
 
 .drawer.is-open .drawer__panel {
   transform: none;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.2);
 }
 
 .drawer__head {
@@ -1506,3 +1565,4 @@ img[data-zoom] {
     padding: 24px 20px;
   }
 }
+

@@ -15,9 +15,10 @@ function Trending() {
       </div>
 
       <Slider>
-        {img.trending.map((src, i) => (
-          <article className="reel" key={src}>
-            <img src={src} alt={names[i]} data-zoom />
+        {img.trending.map(([back, front], i) => (
+          <article className="reel" key={back}>
+            <img className="reel__back" src={back} alt={names[i]} data-zoom />
+            <img className="reel__front" src={front} alt={names[i]} data-zoom />
             <span className="reel__play" aria-hidden="true">
               <PlayIcon width={16} height={16} />
             </span>

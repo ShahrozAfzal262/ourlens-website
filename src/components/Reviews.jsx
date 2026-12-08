@@ -5,15 +5,15 @@ import { StarIcon } from './Icons'
 const quotes = [
   {
     text: 'I work on screens all day and my eyes finally feel rested in the evening. Wish I had switched sooner.',
-    who: 'Daniel R., 31 · Nova Square',
+    who: 'Hamza R., 31 · Nova Square',
   },
   {
     text: 'Dropped them twice on a hiking trip and not a single scratch. They look as good as day one.',
-    who: 'Sara M., 26 · Luna Cat-Eye',
+    who: 'Ayesha M., 26 · Luna Cat-Eye',
   },
   {
     text: 'The try-on was spot on. What I saw on my phone is exactly what arrived two days later.',
-    who: 'Priya K., 24 · Aurora Round',
+    who: 'Fatima K., 24 · Aurora Round',
   },
 ]
 

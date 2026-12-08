@@ -27,7 +27,11 @@ function Footer() {
     <footer className="footer" id="impact">
       {/* Quiz banner */}
       <div className="quiz" id="quiz">
-        <img src={img.quiz} alt="" />
+        <div className="group">
+          {img.quizGroup.map((src) => (
+            <img key={src} src={src} alt="" />
+          ))}
+        </div>
         <div className="quiz__content">
           <h2 className="title title--lg">
             Not sure what suits you? <em>Let us pick.</em>
